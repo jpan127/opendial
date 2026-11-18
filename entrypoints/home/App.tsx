@@ -1,7 +1,6 @@
 // OpenDial new-tab page.
 //
 // Layout root: left widget dock (clock/weather, Top 10, recently closed,
-// Reddit — drag to reorder), then the main column: top-right
 // calculator/settings/theme, greeting, search, and the speed-dial grid.
 //
 // It owns the chrome.storage-backed settings that several children share
@@ -26,7 +25,6 @@ import {
   useGreetingSize,
   useShowClock,
   useShowRecentlyClosed,
-  useShowReddit,
   useShowTop10,
   useShowWeather,
   useTempUnit,
@@ -44,7 +42,6 @@ export default function App() {
   const [greetingSize] = useGreetingSize();
   const [showClock] = useShowClock();
   const [showWeather] = useShowWeather();
-  const [showReddit] = useShowReddit();
   const [showTop10] = useShowTop10();
   const [showRecentlyClosed] = useShowRecentlyClosed();
   const [dockWidth] = useDockWidth();
@@ -71,7 +68,6 @@ export default function App() {
         showWeather={showWeather}
         showTop10={showTop10}
         showRecentlyClosed={showRecentlyClosed}
-        showReddit={showReddit}
         forecastDays={forecastDays}
         unit={tempUnit}
       />

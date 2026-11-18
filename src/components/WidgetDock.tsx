@@ -10,7 +10,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { Clock } from '@/src/components/Clock';
 import { NoteWidget } from '@/src/components/NoteWidget';
 import { RecentlyClosed } from '@/src/components/RecentlyClosed';
-import { Reddit } from '@/src/components/Reddit';
 import { Top10 } from '@/src/components/Top10';
 import { Weather } from '@/src/components/Weather';
 import { addNoteToState, removeNoteFromState } from '@/src/lib/notes';
@@ -35,7 +34,6 @@ type Props = {
   showWeather: boolean;
   showTop10: boolean;
   showRecentlyClosed: boolean;
-  showReddit: boolean;
   forecastDays: number;
   unit: TempUnit;
 };
@@ -46,7 +44,6 @@ export function WidgetDock({
   showWeather,
   showTop10,
   showRecentlyClosed,
-  showReddit,
   forecastDays,
   unit,
 }: Props) {
@@ -63,7 +60,6 @@ export function WidgetDock({
     if (id === 'weather') return showWeather;
     if (id === 'top10') return showTop10;
     if (id === 'closed') return showRecentlyClosed;
-    if (id === 'reddit') return showReddit;
     // Notes have no show* toggle; the card is on iff the note still exists.
     const noteId = noteIdFromSlot(id);
     return Boolean(noteId && notesById.has(noteId));
@@ -129,7 +125,6 @@ export function WidgetDock({
     }
     if (id === 'top10') return <Top10 dials={dials} />;
     if (id === 'closed') return <RecentlyClosed />;
-    if (id === 'reddit') return <Reddit />;
     const noteId = noteIdFromSlot(id);
     const note = noteId ? notesById.get(noteId) : undefined;
     if (!note) return null;

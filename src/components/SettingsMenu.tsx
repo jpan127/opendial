@@ -1,6 +1,5 @@
 // Gear menu for page chrome that is not edited in place.
 //
-// Widgets: Clock, Weather, Calculator button, Reddit RSS, Top 10, recently
 // closed, forecast day count. Layout: greeting size and dial tile size
 // (CSS variables on `<html>`). Backup: export/import JSON of dials and
 // settings (not weather cache, logo catalogs, or calculator history).
@@ -13,11 +12,9 @@ import {
   useDialSize,
   useForecastDays,
   useGreetingSize,
-  useRedditListHeight,
   useShowCalculator,
   useShowClock,
   useShowRecentlyClosed,
-  useShowReddit,
   useShowTop10,
   useShowWeather,
 } from '@/src/lib/storage';
@@ -26,11 +23,9 @@ import {
   MAX_DIAL_SIZE,
   MAX_FORECAST_DAYS,
   MAX_GREETING_SIZE,
-  MAX_REDDIT_LIST_HEIGHT,
   MIN_DIAL_SIZE,
   MIN_FORECAST_DAYS,
   MIN_GREETING_SIZE,
-  MIN_REDDIT_LIST_HEIGHT,
 } from '@/src/types';
 
 export function SettingsMenu() {
@@ -43,8 +38,6 @@ export function SettingsMenu() {
   const [showTop10, setShowTop10] = useShowTop10();
   const [showRecentlyClosed, setShowRecentlyClosed] = useShowRecentlyClosed();
   const [showCalculator, setShowCalculator] = useShowCalculator();
-  const [showReddit, setShowReddit] = useShowReddit();
-  const [redditListHeight, setRedditListHeight] = useRedditListHeight();
   const fileRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -112,11 +105,6 @@ export function SettingsMenu() {
               onToggle={() => setShowCalculator(!showCalculator)}
             />
             <SwitchRow
-              label="Reddit"
-              on={showReddit}
-              onToggle={() => setShowReddit(!showReddit)}
-            />
-            <SwitchRow
               label="Top 10"
               on={showTop10}
               onToggle={() => setShowTop10(!showTop10)}
@@ -126,22 +114,6 @@ export function SettingsMenu() {
               on={showRecentlyClosed}
               onToggle={() => setShowRecentlyClosed(!showRecentlyClosed)}
             />
-            <div className={`seg-block${showReddit ? '' : ' is-disabled'}`}>
-              <label className="size-row">
-                <span className="seg-label">
-                  List height
-                  <span className="size-hint">{redditListHeight}px</span>
-                </span>
-                <input
-                  type="range"
-                  min={MIN_REDDIT_LIST_HEIGHT}
-                  max={MAX_REDDIT_LIST_HEIGHT}
-                  value={redditListHeight}
-                  disabled={!showReddit}
-                  onChange={(event) => setRedditListHeight(Number(event.target.value))}
-                />
-              </label>
-            </div>
             <div className={`seg-block${showWeather ? '' : ' is-disabled'}`}>
               <div className="seg-label">
                 <span>Forecast</span>
