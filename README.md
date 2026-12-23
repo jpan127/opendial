@@ -87,7 +87,7 @@ To hide it:
 
 ## Restyle
 
-Colors, glow, grain, fonts, dock width, and tile size live in [`src/theme/tokens.css`](src/theme/tokens.css). Layout and component rules are split under [`entrypoints/home/styles/`](entrypoints/home/styles/).
+Colors, glow, grain, fonts, dock width, and tile size live in [`src/theme/tokens.css`](src/theme/tokens.css). Layout and component rules are split under [`src/dashboard/styles/`](src/dashboard/styles/).
 
 Change the CSS variables there (`--od-bg`, `--od-glow`, `--od-font-greeting`, `--od-dock-width`, …). Components only use `var(--od-*)`. Dark and light themes are both in that file.
 
