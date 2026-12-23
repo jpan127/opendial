@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { downloadBackup, exportBackup, importBackup } from '@/src/lib/backup';
 import {
+  useSearchFirst,
   useDialSize,
   useForecastDays,
   useGreetingSize,
@@ -30,6 +31,7 @@ import {
 
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
+  const [searchFirst, setSearchFirst] = useSearchFirst();
   const [dialSize, setDialSize] = useDialSize();
   const [greetingSize, setGreetingSize] = useGreetingSize();
   const [showClock, setShowClock] = useShowClock();
@@ -87,6 +89,19 @@ export function SettingsMenu() {
       </button>
       {open ? (
         <div className="settings-menu">
+          <section className="settings-group">
+            <p className="settings-heading">New tab focus</p>
+            <div className="seg focus-options" role="group" aria-label="New tab focus">
+              <button type="button" aria-pressed={!searchFirst}
+                className={!searchFirst ? 'is-on' : ''} onClick={() => setSearchFirst(false)}>
+                Address bar
+              </button>
+              <button type="button" aria-pressed={searchFirst}
+                className={searchFirst ? 'is-on' : ''} onClick={() => setSearchFirst(true)}>
+                OpenDial search
+              </button>
+            </div>
+          </section>
           <section className="settings-group">
             <p className="settings-heading">Widgets</p>
             <SwitchRow

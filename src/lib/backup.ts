@@ -25,6 +25,7 @@ export async function exportBackup(): Promise<BackupPayload> {
   const [
     theme,
     greeting,
+    searchFirst,
     engine,
     dials,
     tempUnit,
@@ -45,6 +46,7 @@ export async function exportBackup(): Promise<BackupPayload> {
   ] = await Promise.all([
     getLocal<ThemeName>(STORAGE_KEYS.theme, 'dark'),
     getLocal<Greeting>(STORAGE_KEYS.greeting, DEFAULT_GREETING),
+    getLocal(STORAGE_KEYS.searchFirst, false),
     getLocal<SearchEngine>(STORAGE_KEYS.engine, 'google'),
     getLocal<Dial[]>(STORAGE_KEYS.dials, []),
     getLocal<TempUnit>(STORAGE_KEYS.tempUnit, 'c'),
@@ -70,6 +72,7 @@ export async function exportBackup(): Promise<BackupPayload> {
     version: 1,
     theme,
     greeting,
+    searchFirst,
     engine,
     dials,
     tempUnit,
@@ -115,6 +118,7 @@ export async function importBackup(payload: BackupPayload): Promise<void> {
     ...(history === undefined ? [] : [setLocal(STORAGE_KEYS.calcHistory, history)]),
     setLocal(STORAGE_KEYS.theme, payload.theme),
     setLocal(STORAGE_KEYS.greeting, payload.greeting),
+    setLocal(STORAGE_KEYS.searchFirst, payload.searchFirst === true),
     setLocal(STORAGE_KEYS.engine, payload.engine),
     setLocal(STORAGE_KEYS.dials, payload.dials ?? []),
     setLocal(STORAGE_KEYS.tempUnit, payload.tempUnit),

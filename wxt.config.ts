@@ -1,6 +1,8 @@
 // WXT extension config. `entrypoints/` is scanned automatically:
-// newtab stub, home UI, ChatGPT/Gemini content scripts.
+import { verifyDashboard } from './scripts/verify-dashboard.mjs';
 import { defineConfig } from 'wxt';
+
+verifyDashboard();
 
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
@@ -33,6 +35,12 @@ export default defineConfig({
       'https://cdn.jsdelivr.net/*',
       'https://cdn.simpleicons.org/*',
     ],
+    commands: {
+      'focus-search': {
+        suggested_key: { default: 'Alt+S' },
+        description: 'Focus OpenDial search on the current new tab',
+      },
+    },
     action: {
       default_title: 'OpenDial',
     },

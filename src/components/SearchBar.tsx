@@ -5,29 +5,51 @@
 // engines instead of moving focus. `/` focuses the field unless the caret
 // is already in an input.
 //
-// Focus on load is intentional: `entrypoints/newtab` redirects to this
-// page because Chrome otherwise keeps the omnibox focused on a new-tab
-// override. Google navigates immediately; ChatGPT/Gemini stash the prompt
-// and open the site so a content script can fill the composer.
 import { useEffect, useRef, useState } from 'react';
+import { navigateToSearch } from '@/src/dashboard/searchFocus';
+import { browser } from 'wxt/browser';
 import type { SearchEngine } from '@/src/types';
 import { ENGINES, engineLabel, submitSearch } from '@/src/lib/search';
 
+// A focus fallback replaces the document, losing React state. Carry just the
+// search text across that navigation in tab-scoped sessionStorage. Read it
+// without side effects (StrictMode can render twice), then clear it on mount.
+const draftKey = 'opendial.searchDraft';
+
 type Props = {
+  focusOnLoad: boolean;
   engine: SearchEngine;
   onEngineChange: (engine: SearchEngine) => void;
 };
 
-export function SearchBar({ engine, onEngineChange }: Props) {
-  const [query, setQuery] = useState('');
+export function SearchBar({ focusOnLoad, engine, onEngineChange }: Props) {
+  const [query, setQuery] = useState(() => sessionStorage.getItem(draftKey) ?? '');
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    // NTP stub (entrypoints/newtab) redirects here so this focus can stick.
-    inputRef.current?.focus();
-  }, []);
+    sessionStorage.removeItem(draftKey);
+    const current = browser.tabs.getCurrent();
+    const onCommand = (message: unknown) => {
+      if (!message || typeof message !== 'object' || !('command' in message) ||
+          message.command !== 'focus-search' || !('tabId' in message)) return;
+      void current.then(tab => {
+        const input = inputRef.current;
+        if (!input || tab?.id == null || tab.id !== message.tabId || document.hidden) return;
+        // Chrome may still own the keyboard even if activeElement is the input.
+        input.focus();
+        if (document.hasFocus()) return;
+        sessionStorage.setItem(draftKey, input.value);
+        void navigateToSearch(tab.id, focusOnLoad).catch(error => {
+          sessionStorage.removeItem(draftKey);
+          console.error('OpenDial could not switch focus', error);
+        });
+      });
+    };
+    browser.runtime.onMessage.addListener(onCommand);
+    return () => browser.runtime.onMessage.removeListener(onCommand);
+  }, [focusOnLoad]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -115,7 +137,7 @@ export function SearchBar({ engine, onEngineChange }: Props) {
         placeholder="Search the web…"
         aria-label="Search"
         autoComplete="off"
-        autoFocus
+        autoFocus={focusOnLoad}
       />
     </form>
   );

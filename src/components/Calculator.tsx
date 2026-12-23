@@ -26,7 +26,10 @@ export function Calculator() {
 
   const preview = expr.trim() ? evaluateExpression(expr) : null;
 
+  // Restoring an open panel must not override the new-tab focus preference.
+  const focusRequested = useRef(false);
   const toggle = () => {
+    focusRequested.current = !open;
     setOpen((value) => !value);
   };
 
@@ -48,7 +51,8 @@ export function Calculator() {
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !focusRequested.current) return;
+    focusRequested.current = false;
     const id = window.requestAnimationFrame(() => inputRef.current?.focus());
     return () => window.cancelAnimationFrame(id);
   }, [open]);

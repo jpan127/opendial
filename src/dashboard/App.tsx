@@ -32,7 +32,7 @@ import {
 } from '@/src/lib/storage';
 import { useEffect } from 'react';
 
-export default function App() {
+export default function App({ focusSearch }: { focusSearch: boolean }) {
   const [theme, setTheme] = useTheme();
   const [greeting, setGreeting] = useGreeting();
   const [engine, setEngine] = useEngine();
@@ -84,7 +84,7 @@ export default function App() {
         </header>
         <div className="hero">
           <Greeting greeting={greeting} onChange={setGreeting} />
-          <SearchBar engine={engine} onEngineChange={setEngine} />
+          <SearchBar focusOnLoad={focusSearch} engine={engine} onEngineChange={setEngine} />
         </div>
         <DialGrid dials={dials} onChange={setDials} />
       </main>

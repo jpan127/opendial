@@ -24,6 +24,7 @@ import {
 export const STORAGE_KEYS = {
   theme: 'opendial.theme',
   greeting: 'opendial.greeting',
+  searchFirst: 'opendial.searchFirst',
   engine: 'opendial.engine',
   dials: 'opendial.dials',
   tempUnit: 'opendial.tempUnit',
@@ -113,6 +114,10 @@ export function useTheme() {
 
 export function useGreeting() {
   return useLocalState<Greeting>(STORAGE_KEYS.greeting, DEFAULT_GREETING);
+}
+
+export function useSearchFirst() {
+  return useLocalState(STORAGE_KEYS.searchFirst, false);
 }
 
 export function useEngine() {
