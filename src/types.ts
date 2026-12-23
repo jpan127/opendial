@@ -3,7 +3,7 @@
 
 export type ThemeName = 'dark' | 'light';
 
-export type SearchEngine = 'google' | 'chatgpt' | 'gemini';
+export type SearchEngine = 'google' | 'chatgpt' | 'gemini' | 'reddit';
 
 export type Greeting = {
   hello: string;

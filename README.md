@@ -1,6 +1,6 @@
 # OpenDial
 
-A personal Chrome new tab page: speed-dial tiles, a compact Google / ChatGPT / Gemini search bar, most-visited domains, recently closed tabs, local time, weather, a small calculator,  note cards in the left dock.
+A personal Chrome new tab page: speed-dial tiles, a compact Google / ChatGPT / Gemini / Reddit search bar, most-visited domains, recently closed tabs, local time, weather, a small calculator,  note cards in the left dock.
 
 This is **not** on the Chrome Web Store. Load it unpacked. All dials and settings stay in `chrome.storage.local` on your machine.
 
@@ -59,7 +59,7 @@ Other scripts:
 ## Using OpenDial
 
 - **Greeting** — click `hello` / your name to edit both words. Press Enter or click outside to save. Escape cancels. Greeting size is a slider in the gear menu.
-- **Search** — type in the pill and press Enter. The dropdown on the left picks Google, ChatGPT, or Gemini. Press `/` to focus the bar when it is not already focused. Press Tab / Shift+Tab in the field to cycle engines. There is no mic button.
+- **Search** — type in the pill and press Enter. The dropdown on the left picks Google, ChatGPT, Gemini, or Reddit. Press `/` to focus the bar when it is not already focused. Press Tab / Shift+Tab in the field to cycle engines. Press Ctrl+L to use Chrome’s address bar with history and autofill. Reddit appends `site:reddit.com` to a Google search.
   - Google: `google.com/search?q=`
   - ChatGPT / Gemini: OpenDial opens the site and fills the prompt box (you need to be signed in)
 - **Dials** — click a tile to open it. Ctrl/Cmd-click opens a new tab. The dashed **+** tile adds a site. Right-click a tile to edit or delete. Drag tiles to reorder. Icon choices: **Suggested** (SVGL, then Simple Icons, then the site favicon), the site’s favicon, an uploaded image, or an image URL. Suggested logos are downloaded once and stored as local PNGs. Tile size is a slider in the gear menu.

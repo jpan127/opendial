@@ -1,4 +1,4 @@
-// Search submit. Google navigates immediately.
+// Search submit. Google and Reddit navigate immediately.
 // ChatGPT/Gemini stash the prompt, then open the site so the content script can fill the box.
 import type { SearchEngine } from '@/src/types';
 import {
@@ -16,6 +16,7 @@ export const ENGINES: {
   { id: 'google', label: 'Google' },
   { id: 'chatgpt', label: 'ChatGPT' },
   { id: 'gemini', label: 'Gemini' },
+  { id: 'reddit', label: 'Reddit' },
 ];
 
 export function engineLabel(id: SearchEngine): string {
@@ -25,9 +26,9 @@ export function engineLabel(id: SearchEngine): string {
 export async function submitSearch(engine: SearchEngine, query: string): Promise<void> {
   const trimmed = query.trim();
   if (!trimmed) return;
-  const encoded = encodeURIComponent(trimmed);
+  const encoded = encodeURIComponent(engine === 'reddit' ? trimmed + ' site:reddit.com' : trimmed);
 
-  if (engine === 'google') {
+  if (engine === 'google' || engine === 'reddit') {
     window.location.assign(`https://www.google.com/search?q=${encoded}`);
     return;
   }

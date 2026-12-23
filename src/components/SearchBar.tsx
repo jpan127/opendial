@@ -1,4 +1,4 @@
-// Search bar for the new tab (Google, ChatGPT, or Gemini).
+// Search bar for the new tab (Google, ChatGPT, Gemini, or Reddit).
 //
 // The pill is the primary way to leave the page: Enter submits. The left
 // dropdown picks the engine (persisted). Tab / Shift+Tab in the field cycle
