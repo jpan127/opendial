@@ -7,6 +7,7 @@
 // (theme, greeting, search engine, dials, tile/greeting size, widget flags)
 // and writes `--od-dial-size` / `--od-greeting-size` / `--od-dock-width` so CSS can size those
 // without every child reading storage.
+import { ShortcutMenu } from '@/src/components/ShortcutMenu';
 import { Calculator } from '@/src/components/Calculator';
 import { DialGrid } from '@/src/components/DialGrid';
 import { Greeting } from '@/src/components/Greeting';
@@ -74,6 +75,7 @@ export default function App({ focusSearch }: { focusSearch: boolean }) {
       <main className="main">
         <header className="topbar">
           <div className="topbar-right">
+            <ShortcutMenu />
             <Calculator />
             <SettingsMenu />
             <ThemeToggle

@@ -60,6 +60,7 @@ Other scripts:
 
 - **Greeting** — click `hello` / your name to edit both words. Press Enter or click outside to save. Escape cancels. Greeting size is a slider in the gear menu.
 - **New tab focus** — choose Address bar (default) or OpenDial search in Settings. Changes apply to the next new tab. Use Alt+S for OpenDial search and Alt+D for the Chrome address bar. Ctrl+L also works. Assign it in chrome://extensions/shortcuts if unavailable. Other OpenDial shortcuts require page focus.
+- **Keyboard shortcuts** — click the keyboard icon or tap Alt+K to toggle. Hold Alt+K for a temporary view. Click outside or press Esc to dismiss.
 - **Search** — type in the pill and press Enter. The dropdown on the left picks Google, ChatGPT, Gemini, or Reddit. Press `/` to focus the bar when it is not already focused. Press Tab / Shift+Tab in the field to cycle engines. Press Ctrl+L to use Chrome’s address bar with history and autofill. Reddit appends `site:reddit.com` to a Google search.
   - Google: `google.com/search?q=`
   - ChatGPT / Gemini: OpenDial opens the site and fills the prompt box (you need to be signed in)
