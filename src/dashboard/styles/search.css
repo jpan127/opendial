@@ -1,6 +1,9 @@
 /* Search pill and engine menu. */
 
 .search-pill {
+  position: relative;
+  margin-bottom: 54px;
+  container-type: inline-size;
   display: flex;
   align-items: center;
   width: var(--od-search-width);
@@ -78,4 +81,65 @@
   border: 0;
   background: transparent;
   outline: none;
+}
+
+/* Keep room for the shortcut even when a menu temporarily hides it. */
+.focus-tip {
+  --tip: #b6acff;
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: 100%;
+  padding: 9px 17px;
+  border: 1px solid color-mix(in srgb, var(--tip) 52%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(110deg,
+    color-mix(in srgb, var(--tip) 21%, var(--od-surface)),
+    color-mix(in srgb, var(--tip) 9%, var(--od-surface)));
+  box-shadow: inset 0 1px rgb(255 255 255 / 14%),
+    0 5px 24px color-mix(in srgb, var(--tip) 14%, transparent);
+  color: var(--od-text);
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+/* Leave room for Chrome's suggestions. Limit the offset on short windows
+   and narrow layouts where the instruction wraps above the dials. */
+@container (min-width: 401px) {
+  .focus-tip[data-target="search"] {
+    top: calc(100% + 14px + clamp(0px, 6vh - 24px, 24px));
+  }
+}
+.focus-tip[data-target="address"] { --tip: #72e4d3; }
+:root[data-theme="light"] .focus-tip { --tip: #5140bc; }
+:root[data-theme="light"] .focus-tip[data-target="address"] { --tip: #006c62; }
+.focus-tip svg { flex: none; color: var(--tip); }
+.focus-tip-copy { line-height: 1.65; text-wrap: balance; }
+.focus-tip strong { font-weight: 700; }
+.focus-tip-keys { white-space: nowrap; margin-inline: 3px; }
+.focus-tip-plus { margin-inline: 5px; font-weight: 700; color: var(--tip); }
+.focus-tip kbd {
+  display: inline-block;
+  min-width: 25px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--tip);
+  color: var(--od-surface);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--tip) 60%, black);
+  font: 750 13px/18px system-ui, sans-serif;
+}
+@container (max-width: 400px) {
+  .focus-tip { padding: 6px 10px; font-size: 13px; }
+  .focus-tip svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .focus-tip { animation: tip-appear 180ms ease-out; }
+  @keyframes tip-appear {
+    from { opacity: 0; transform: translate(-50%, -4px); }
+  }
 }

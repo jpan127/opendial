@@ -7,6 +7,7 @@
 //
 import { useEffect, useRef, useState } from 'react';
 import { navigateToSearch } from '@/src/dashboard/searchFocus';
+import { FocusTip } from './FocusTip';
 import { browser } from 'wxt/browser';
 import type { SearchEngine } from '@/src/types';
 import { ENGINES, engineLabel, submitSearch } from '@/src/lib/search';
@@ -139,6 +140,7 @@ export function SearchBar({ focusOnLoad, engine, onEngineChange }: Props) {
         autoComplete="off"
         autoFocus={focusOnLoad}
       />
+      {!open && <FocusTip input={inputRef} />}
     </form>
   );
 }
