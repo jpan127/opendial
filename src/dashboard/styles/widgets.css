@@ -209,8 +209,34 @@ html.is-dock-resizing * {
   list-style: none;
 }
 
+.closed-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.closed-heading .widget-title { width: auto; margin-right: auto; }
+.closed-heading .closed-expand {
+  background: transparent;
+  border: 0;
+  padding: 3px;
+  cursor: pointer;
+  color: var(--od-accent);
+  font-size: 0.78rem;
+}
+.closed-expand:hover { text-decoration: underline; }
+.widget-list-scroll .widget-row { padding-block: 5px; }
+.widget-list-scroll.is-expanded { max-height: none; }
 .widget-list-scroll {
-  max-height: var(--od-closed-list-height, 280px);
+  max-height: var(--od-closed-list-height);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--od-scrollbar) transparent;
+  touch-action: pan-y;
+}
+.widget-list-scroll.od-scroll:hover,
+.widget-list-scroll.od-scroll:focus-within {
+  scrollbar-color: var(--od-scrollbar-hover) transparent;
 }
 
 .widget-row {

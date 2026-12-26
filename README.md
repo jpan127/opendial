@@ -87,6 +87,8 @@ To hide it:
 
 ---
 
+Scroll inside Recently closed or choose Show all to expand the list. Chrome supplies up to 25 sessions before filtering. Drag its heading to reorder the card.
+
 ## Restyle
 
 Colors, glow, grain, fonts, dock width, and tile size live in [`src/theme/tokens.css`](src/theme/tokens.css). Layout and component rules are split under [`src/dashboard/styles/`](src/dashboard/styles/).

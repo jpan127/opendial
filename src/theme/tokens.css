@@ -22,7 +22,7 @@
   --od-weather-size: 1.2rem;
   --od-icon-size: 48px;
   --od-dock-width: 320px;
-  --od-closed-list-height: 280px;
+  --od-closed-list-height: clamp(280px, 55dvh, 560px);
   --od-dial-size: 148px;
   --od-dial-gap: 22px;
   --od-dial-max-width: 920px;
