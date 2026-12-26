@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { downloadBackup, exportBackup, importBackup } from '@/src/lib/backup';
 import {
+  useVerticalBookmarks,
   useSearchFirst,
   useDialSize,
   useForecastDays,
@@ -34,6 +35,7 @@ import {
 
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
+  const [vertical, setVertical] = useVerticalBookmarks();
   const [searchFirst, setSearchFirst] = useSearchFirst();
   const [dialSize, setDialSize] = useDialSize();
   const [greetingSize, setGreetingSize] = useGreetingSize();
@@ -162,6 +164,15 @@ export function SettingsMenu() {
           </section>
           <section className="settings-group">
             <p className="settings-heading">Layout</p>
+            <div className="size-row">
+              <span className="seg-label">Bookmark navigation</span>
+              <div className="seg bookmark-options" role="group" aria-label="Bookmark navigation">
+                <button type="button" aria-pressed={!vertical} className={!vertical ? 'is-on' : ''}
+                  onClick={() => setVertical(false)}>Horizontal pages</button>
+                <button type="button" aria-pressed={vertical} className={vertical ? 'is-on' : ''}
+                  onClick={() => setVertical(true)}>Vertical scroll</button>
+              </div>
+            </div>
             <label className="size-row">
               <span className="seg-label">
                 Greeting size

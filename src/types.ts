@@ -66,6 +66,7 @@ export type BackupPayload = {
   theme: ThemeName;
   greeting: Greeting;
   searchFirst?: boolean;
+  verticalBookmarks?: boolean;
   engine: SearchEngine;
   dials: Dial[];
   tempUnit: TempUnit;

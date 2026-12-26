@@ -1,11 +1,84 @@
 /* Speed-dial grid and tiles. */
 
 .dial-grid {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: -12px auto 0;
+  width: min(calc(var(--od-dial-max-width) + 76px), 100%);
+}
+.dial-pages {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-inline: min(38px, 6%);
+}
+.dial-viewport {
+  position: absolute;
+  inset: 0 0 40px;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.dial-snap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+.dial-cell { position: absolute; }
+.dial-cell .dial-tile { width: 100%; min-width: 0; }
+.dial-arrow {
+  position: absolute;
+  top: calc(50% - 20px);
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--od-dial-size), 1fr));
-  gap: var(--od-dial-gap);
-  width: min(var(--od-dial-max-width), 100%);
-  margin: 0 auto;
+  place-items: center;
+  border: 1px solid var(--od-border-strong);
+  border-radius: 50%;
+  background: var(--od-search-bg);
+  color: var(--od-text-muted);
+}
+.dial-arrow.prev { right: 100%; }
+.dial-arrow.prev svg { transform: rotate(180deg); }
+.dial-arrow.next { left: 100%; }
+.dial-arrow:disabled { opacity: 0.24; cursor: default; }
+.dial-arrow:enabled:hover { color: var(--od-accent); border-color: currentColor; }
+.dial-dots {
+  position: absolute;
+  inset: auto 0 8px;
+  display: flex;
+  justify-content: center;
+}
+.dial-dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.dial-dots button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 8px;
+  background: var(--od-text-faint);
+  opacity: 0.55;
+}
+.dial-dots button:hover::before { opacity: 1; }
+.dial-dots button[aria-current]::before {
+  width: 18px;
+  background: var(--od-accent);
+  opacity: 1;
 }
 
 .dial-tile {
@@ -127,3 +200,22 @@
   font-size: 1.6rem;
   color: var(--od-text-faint);
 }
+
+.vertical-bookmarks {
+  flex: 1;
+  min-width: 0;
+  min-height: 140px;
+  align-self: stretch;
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--od-dial-size)), 1fr));
+  gap: var(--od-dial-gap);
+  padding: 12px 6px 24px;
+  scrollbar-gutter: stable both-edges;
+}
+.dial-grid:has(.vertical-bookmarks) {
+  flex-basis: 0;
+  min-height: 140px;
+  width: min(var(--od-dial-max-width), 100%);
+}
+.vertical-bookmarks .dial-tile { min-width: 0; }

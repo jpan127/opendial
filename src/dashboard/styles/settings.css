@@ -177,3 +177,5 @@
   grid-template-columns: 1fr 1fr;
   margin: 0 8px;
 }
+
+.seg.bookmark-options { grid-template-columns: 1.15fr 1fr; }

@@ -94,7 +94,7 @@ export default function App({ focusSearch }: { focusSearch: boolean }) {
           <Greeting greeting={greeting} onChange={setGreeting} />
           <SearchBar focusOnLoad={focusSearch} engine={engine} onEngineChange={setEngine} />
         </div>
-        <DialGrid dials={dials} onChange={setDials} />
+        <DialGrid dials={dials} size={dialSize} onChange={setDials} />
       </main>
     </div>
   );

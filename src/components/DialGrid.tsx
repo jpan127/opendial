@@ -21,14 +21,19 @@ import {
   sortedDials,
 } from '@/src/lib/dials';
 import { DialTile, DialTileGhost, type DialDragOrigin } from '@/src/components/DialTile';
+import { useVerticalBookmarks } from '@/src/lib/storage';
+import { DialPages } from './DialPages';
 import { DialModal } from '@/src/components/DialModal';
 
 type Props = {
+  size: number;
   dials: Dial[];
   onChange: (dials: Dial[]) => void;
 };
 
-export function DialGrid({ dials, onChange }: Props) {
+export function DialGrid({ dials, size, onChange }: Props) {
+  const [vertical] = useVerticalBookmarks();
+  const Layout = vertical ? VerticalBookmarks : DialPages;
   const [editing, setEditing] = useState<Dial | 'new' | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Dial[] | null>(null);
@@ -83,71 +88,73 @@ export function DialGrid({ dials, onChange }: Props) {
   return (
     <>
       <div ref={gridRef} className={`dial-grid${draggingId ? ' is-reordering' : ''}`}>
-        {ordered.map((dial) => (
-          <DialTile
-            key={dial.id}
-            dial={dial}
-            dragging={dial.id === draggingId}
-            onOpen={(event, target) => {
-              if (event.metaKey || event.ctrlKey) {
-                event.preventDefault();
-                window.open(target.url, '_blank', 'noopener');
-                return;
-              }
-            }}
-            onEdit={setEditing}
-            onDragBegin={(id, origin: DialDragOrigin) => {
-              const dragged = dials.find((dial) => dial.id === id);
-              draggingIdRef.current = id;
-              startRef.current = dials;
-              draftRef.current = dials;
-              grabRef.current = {
-                offsetX: origin.offsetX,
-                offsetY: origin.offsetY,
-                x: origin.x,
-                y: origin.y,
-                width: origin.width,
-              };
-              setDraft(dials);
-              setDraggingId(id);
-              setGhost(dragged ? { dial: dragged, src: origin.src, broken: origin.broken } : null);
-            }}
-            onDragMove={(clientX, clientY) => {
-              const grab = grabRef.current;
-              if (!grab) return;
-              placeGhost(clientX - grab.offsetX, clientY - grab.offsetY);
-            }}
-            onDragOver={(clientX, clientY) => {
-              const current = draftRef.current;
-              const fromId = draggingIdRef.current;
-              const grid = gridRef.current;
-              if (!current || !fromId || !grid) return;
-              const toId = dropTargetAt(grid, clientX, clientY, fromId);
-              if (!toId) return;
-              const next =
-                toId === 'end' ? moveDialToEnd(current, fromId) : reorderDials(current, fromId, toId);
-              if (next === current) return;
-              draftRef.current = next;
-              setDraft(next);
-            }}
-            onDragEnd={() => {
-              const next = draftRef.current;
-              const start = startRef.current;
-              draggingIdRef.current = null;
-              draftRef.current = null;
-              startRef.current = null;
-              grabRef.current = null;
-              setDraft(null);
-              setDraggingId(null);
-              setGhost(null);
-              if (next && start && !sameDialOrder(next, start)) onChange(next);
-            }}
-          />
-        ))}
-        <button type="button" className="dial-tile add-tile" onClick={() => setEditing('new')}>
-          <span className="dial-icon add-icon">+</span>
-          <span className="dial-name">Add</span>
-        </button>
+        <Layout size={size}>
+          {ordered.map((dial) => (
+            <DialTile
+              key={dial.id}
+              dial={dial}
+              dragging={dial.id === draggingId}
+              onOpen={(event, target) => {
+                if (event.metaKey || event.ctrlKey) {
+                  event.preventDefault();
+                  window.open(target.url, '_blank', 'noopener');
+                  return;
+                }
+              }}
+              onEdit={setEditing}
+              onDragBegin={(id, origin: DialDragOrigin) => {
+                const dragged = dials.find((dial) => dial.id === id);
+                draggingIdRef.current = id;
+                startRef.current = dials;
+                draftRef.current = dials;
+                grabRef.current = {
+                  offsetX: origin.offsetX,
+                  offsetY: origin.offsetY,
+                  x: origin.x,
+                  y: origin.y,
+                  width: origin.width,
+                };
+                setDraft(dials);
+                setDraggingId(id);
+                setGhost(dragged ? { dial: dragged, src: origin.src, broken: origin.broken } : null);
+              }}
+              onDragMove={(clientX, clientY) => {
+                const grab = grabRef.current;
+                if (!grab) return;
+                placeGhost(clientX - grab.offsetX, clientY - grab.offsetY);
+              }}
+              onDragOver={(clientX, clientY) => {
+                const current = draftRef.current;
+                const fromId = draggingIdRef.current;
+                const grid = gridRef.current;
+                if (!current || !fromId || !grid) return;
+                const toId = dropTargetAt(grid, clientX, clientY, fromId);
+                if (!toId) return;
+                const next =
+                  toId === 'end' ? moveDialToEnd(current, fromId) : reorderDials(current, fromId, toId);
+                if (next === current) return;
+                draftRef.current = next;
+                setDraft(next);
+              }}
+              onDragEnd={() => {
+                const next = draftRef.current;
+                const start = startRef.current;
+                draggingIdRef.current = null;
+                draftRef.current = null;
+                startRef.current = null;
+                grabRef.current = null;
+                setDraft(null);
+                setDraggingId(null);
+                setGhost(null);
+                if (next && start && !sameDialOrder(next, start)) onChange(next);
+              }}
+            />
+          ))}
+          <button type="button" className="dial-tile add-tile" onClick={() => setEditing('new')}>
+            <span className="dial-icon add-icon">+</span>
+            <span className="dial-name">Add</span>
+          </button>
+        </Layout>
       </div>
       {ghost && grabRef.current ? (
         <DialTileGhost
@@ -176,6 +183,15 @@ export function DialGrid({ dials, onChange }: Props) {
         />
       ) : null}
     </>
+  );
+}
+
+// Share the tiles, drag handlers and order across both navigation modes.
+function VerticalBookmarks({ children }: { children: React.ReactNode; size: number }) {
+  return (
+    <section className="vertical-bookmarks od-scroll" aria-label="Bookmarks" tabIndex={0}>
+      {children}
+    </section>
   );
 }
 

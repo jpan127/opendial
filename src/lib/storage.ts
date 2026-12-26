@@ -27,6 +27,7 @@ import {
 export const STORAGE_KEYS = {
   theme: 'opendial.theme',
   greeting: 'opendial.greeting',
+  verticalBookmarks: 'opendial.verticalBookmarks',
   searchFirst: 'opendial.searchFirst',
   engine: 'opendial.engine',
   dials: 'opendial.dials',
@@ -118,6 +119,10 @@ export function useTheme() {
 
 export function useGreeting() {
   return useLocalState<Greeting>(STORAGE_KEYS.greeting, DEFAULT_GREETING);
+}
+
+export function useVerticalBookmarks() {
+  return useLocalState(STORAGE_KEYS.verticalBookmarks, false);
 }
 
 export function useSearchFirst() {
