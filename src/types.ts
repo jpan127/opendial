@@ -72,6 +72,7 @@ export type BackupPayload = {
   weatherCity?: string;
   dialSize?: number;
   greetingSize?: number;
+  searchSize?: number;
   showClock?: boolean;
   showWeather?: boolean;
   forecastDays?: number;
@@ -93,8 +94,11 @@ export const MIN_DIAL_SIZE = 110;
 export const MAX_DIAL_SIZE = 200;
 
 export const DEFAULT_GREETING_SIZE = 58;
+export const DEFAULT_SEARCH_SIZE = 130;
 export const MIN_GREETING_SIZE = 32;
+export const MIN_SEARCH_SIZE = 100;
 export const MAX_GREETING_SIZE = 120;
+export const MAX_SEARCH_SIZE = 250;
 
 export const DEFAULT_FORECAST_DAYS = 0;
 export const MIN_FORECAST_DAYS = 0;

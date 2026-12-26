@@ -24,6 +24,7 @@ import {
   useForecastDays,
   useGreeting,
   useGreetingSize,
+  useSearchSize,
   useShowClock,
   useShowRecentlyClosed,
   useShowTop10,
@@ -40,6 +41,11 @@ export default function App({ focusSearch }: { focusSearch: boolean }) {
   const [dials, setDials] = useDials();
   const [tempUnit] = useTempUnit();
   const [dialSize] = useDialSize();
+  const [searchSize] = useSearchSize();
+  useEffect(() => {
+    document.documentElement.style.setProperty('--od-search-scale', String(searchSize / 100));
+  }, [searchSize]);
+
   const [greetingSize] = useGreetingSize();
   const [showClock] = useShowClock();
   const [showWeather] = useShowWeather();

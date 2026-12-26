@@ -24,13 +24,13 @@
   display: inline-flex;
   align-items: center;
   gap: var(--od-space-1);
-  height: 32px;
+  height: calc(32px * var(--od-search-scale));
   padding: 0 10px;
   border: 0;
   border-radius: var(--od-radius-pill);
   background: transparent;
   color: var(--od-text-muted);
-  font-size: 0.85rem;
+  font-size: clamp(14px, 14px * var(--od-search-scale), 22px);
 }
 
 .engine-btn:hover {
@@ -74,6 +74,7 @@
 }
 
 .search-pill input {
+  font-size: clamp(16px, 16px * var(--od-search-scale), 32px);
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -142,4 +143,9 @@
   @keyframes tip-appear {
     from { opacity: 0; transform: translate(-50%, -4px); }
   }
+}
+
+@container (max-width: 460px) {
+  .engine-btn { font-size: 14px; padding-inline: 6px; }
+  .search-pill input { font-size: clamp(16px, 5cqi, 21px); padding-inline: 6px; }
 }

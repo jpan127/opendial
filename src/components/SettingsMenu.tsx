@@ -13,6 +13,7 @@ import {
   useDialSize,
   useForecastDays,
   useGreetingSize,
+  useSearchSize,
   useShowCalculator,
   useShowClock,
   useShowRecentlyClosed,
@@ -24,9 +25,11 @@ import {
   MAX_DIAL_SIZE,
   MAX_FORECAST_DAYS,
   MAX_GREETING_SIZE,
+  MAX_SEARCH_SIZE,
   MIN_DIAL_SIZE,
   MIN_FORECAST_DAYS,
   MIN_GREETING_SIZE,
+  MIN_SEARCH_SIZE,
 } from '@/src/types';
 
 export function SettingsMenu() {
@@ -34,6 +37,7 @@ export function SettingsMenu() {
   const [searchFirst, setSearchFirst] = useSearchFirst();
   const [dialSize, setDialSize] = useDialSize();
   const [greetingSize, setGreetingSize] = useGreetingSize();
+  const [searchSize, setSearchSize] = useSearchSize();
   const [showClock, setShowClock] = useShowClock();
   const [showWeather, setShowWeather] = useShowWeather();
   const [forecastDays, setForecastDays] = useForecastDays();
@@ -169,6 +173,20 @@ export function SettingsMenu() {
                 max={MAX_GREETING_SIZE}
                 value={greetingSize}
                 onChange={(event) => setGreetingSize(Number(event.target.value))}
+              />
+            </label>
+            <label className="size-row">
+              <span className="seg-label">
+                Search bar size
+                <span className="size-hint">{searchSize}%</span>
+              </span>
+              <input
+                type="range"
+                step={5}
+                min={MIN_SEARCH_SIZE}
+                max={MAX_SEARCH_SIZE}
+                value={searchSize}
+                onChange={(event) => setSearchSize(Number(event.target.value))}
               />
             </label>
             <label className="size-row">

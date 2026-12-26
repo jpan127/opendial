@@ -16,7 +16,10 @@ import type {
 import {
   DEFAULT_DIAL_SIZE,
   DEFAULT_FORECAST_DAYS,
+  MIN_SEARCH_SIZE,
+  MAX_SEARCH_SIZE,
   DEFAULT_GREETING_SIZE,
+  DEFAULT_SEARCH_SIZE,
   DEFAULT_DOCK_WIDTH,
   DEFAULT_WIDGET_ORDER,
 } from '@/src/types';
@@ -32,6 +35,7 @@ export const STORAGE_KEYS = {
   weatherCity: 'opendial.weatherCity',
   dialSize: 'opendial.dialSize',
   greetingSize: 'opendial.greetingSize',
+  searchSize: 'opendial.searchSize',
   showClock: 'opendial.showClock',
   showWeather: 'opendial.showWeather',
   forecastDays: 'opendial.forecastDays',
@@ -146,6 +150,14 @@ export function useWeatherCity() {
 
 export function useDialSize() {
   return useLocalState<number>(STORAGE_KEYS.dialSize, DEFAULT_DIAL_SIZE);
+}
+
+export function useSearchSize() {
+  const [size, update] = useLocalState<number>(STORAGE_KEYS.searchSize, DEFAULT_SEARCH_SIZE);
+  const safe = Number.isFinite(size)
+    ? Math.min(MAX_SEARCH_SIZE, Math.max(MIN_SEARCH_SIZE, size))
+    : DEFAULT_SEARCH_SIZE;
+  return [safe, update] as const;
 }
 
 export function useGreetingSize() {

@@ -26,8 +26,9 @@
   --od-dial-size: 148px;
   --od-dial-gap: 22px;
   --od-dial-max-width: 920px;
-  --od-search-width: min(560px, 92%);
-  --od-search-height: 44px;
+  --od-search-scale: 1.3;
+  --od-search-width: min(calc(560px * var(--od-search-scale)), 96%);
+  --od-search-height: calc(44px * var(--od-search-scale));
   --od-radius-sm: 8px;
   --od-radius-md: 12px;
   --od-radius-lg: 18px;
