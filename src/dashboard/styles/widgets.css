@@ -369,6 +369,8 @@ html.is-dock-resizing * {
 }
 
 .weather-pane {
+  position: relative;
+  user-select: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -426,6 +428,30 @@ html.is-dock-resizing * {
   font-size: 0.82rem;
   color: var(--od-text-faint);
 }
+
+/* Stretch the forecast link over the summary and daily forecast. The city
+   button sits above it and still participates in dock dragging. */
+.weather-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--od-radius-md);
+}
+.weather-link:focus-visible::after { outline: 2px solid var(--od-accent); }
+.weather-external { color: var(--od-text-faint); font-size: 14px; }
+.weather-link:hover .weather-external,
+.weather-location:hover { color: var(--od-accent); }
+.weather-location {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.weather-location:hover { text-decoration: underline; }
 
 .weather-stats {
   display: flex;

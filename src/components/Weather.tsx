@@ -3,7 +3,7 @@
 // Current temperature, condition, city, high/low, rain chance, UV, and US
 // AQI from Open-Meteo (plus reverse-geocode for a place name). Optional
 // forecast chips for the next 1–6 days (slider in Settings). Unit is
-// stored from locale on first run (US → °F). Click the summary to type a
+// stored from locale on first run (US → °F). Click the city name to type a
 // city; an empty city goes back to GPS.
 //
 // Data is cached ~20 minutes. If location is denied and no city is set,
@@ -76,24 +76,34 @@ export function Weather({ unit, forecastDays }: Props) {
   }
 
   const aqi = data.aqi != null ? aqiMeta(data.aqi) : null;
+  // Only share approximate coordinates when the user follows the link.
+  const forecastUrl = `https://weather.com/weather/today/l/${data.latitude.toFixed(2)},${data.longitude.toFixed(2)}`;
   const upcoming = (data.daily ?? []).slice(1, 1 + forecastDays);
 
   return (
     <div className="weather-pane">
       <div className="weather-top">
-        <button
-          type="button"
-          className="weather-main"
-          onClick={() => setEditing(true)}
-          title="Set city"
-        >
+        <div className="weather-main">
           <WeatherGlyph code={data.weatherCode} />
           <span className="weather-copy">
-            <span className="weather-temp-row">
+            {/* Disable native link dragging so the dock can keep its pointer
+                threshold and suppress navigation after a reorder. */}
+            <a
+              className="weather-temp-row weather-link"
+              href={forecastUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              draggable={false}
+              title={`Open The Weather Channel forecast for ${data.cityLabel} in a new tab`}
+            >
               <span className="now-hero weather-temp">{formatTemp(data.temperatureC, unit)}</span>
               <span className="weather-cond">{weatherLabel(data.weatherCode)}</span>
-            </span>
-            <span className="weather-city">{data.cityLabel}</span>
+              <span className="weather-external" aria-hidden="true">↗</span>
+            </a>
+            <button type="button" className="weather-city weather-location"
+              onClick={() => setEditing(true)} title="Change city">
+              {data.cityLabel} <span aria-hidden="true">✎</span>
+            </button>
             <span className="weather-stats">
               <span>H {formatTemp(data.highC, unit)}</span>
               <span>L {formatTemp(data.lowC, unit)}</span>
@@ -108,7 +118,7 @@ export function Weather({ unit, forecastDays }: Props) {
               ) : null}
             </span>
           </span>
-        </button>
+        </div>
       </div>
       {upcoming.length > 0 ? (
         <div className="forecast-row">
